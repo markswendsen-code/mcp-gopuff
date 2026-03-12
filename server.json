@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.striderlabs/gopuff",
+  "description": "GoPuff MCP server — search, cart, and order convenience store items for quick delivery. By Strider Labs.",
+  "repository": {
+    "url": "https://github.com/striderlabs/mcp-gopuff",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@striderlabs/mcp-gopuff",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
