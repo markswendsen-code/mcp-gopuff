@@ -698,9 +698,24 @@ export async function checkout(confirmPlacement: boolean): Promise<{ success: bo
 
     await saveCookies(context);
 
+    // VERIFY-OR-FAIL-LOUD: a real order confirmation ID must be read from the
+    // page before we claim success. The "place order" click above can be
+    // swallowed by its catch, so reaching this point does NOT prove the order
+    // was placed. Without a confirmation ID, the order status is UNKNOWN and we
+    // must NOT report success or fabricate an ID.
+    if (!orderId) {
+      return {
+        success: false,
+        message:
+          "Checkout was attempted but NO order confirmation ID could be read from the page. " +
+          "Order status is UNKNOWN \u2014 it may or may not have been placed. " +
+          "Check your GoPuff order history before retrying to avoid a duplicate order.",
+      };
+    }
+
     return {
       success: true,
-      message: orderId ? `Order placed successfully! Order ID: ${orderId}` : "Order placed successfully!",
+      message: `Order placed successfully! Order ID: ${orderId}`,
       orderId,
     };
   } catch (err) {

@@ -1,6 +1,6 @@
 {
   "name": "@striderlabs/mcp-gopuff",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server for GoPuff - let AI agents search products, manage cart, and place quick delivery orders",
   "main": "dist/index.js",
   "bin": {
@@ -11,7 +11,18 @@
     "build": "tsc",
     "start": "node dist/index.js"
   },
-  "keywords": ["mcp", "gopuff", "delivery", "convenience", "shopping", "ai-agent", "strider", "model-context-protocol", "browser-automation", "playwright"],
+  "keywords": [
+    "mcp",
+    "gopuff",
+    "delivery",
+    "convenience",
+    "shopping",
+    "ai-agent",
+    "strider",
+    "model-context-protocol",
+    "browser-automation",
+    "playwright"
+  ],
   "author": "Strider Labs <hello@striderlabs.ai>",
   "license": "MIT",
   "repository": {
